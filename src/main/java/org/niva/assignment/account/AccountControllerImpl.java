@@ -1,14 +1,11 @@
 package org.niva.assignment.account;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1/account")
-public class AccountControllerImpl {
+public class AccountControllerImpl implements AccountController {
 
     private final AccountService accountService;
 
@@ -16,7 +13,7 @@ public class AccountControllerImpl {
         this.accountService = accountService;
     }
 
-    @GetMapping
+    @Override
     public List<Account> list() {
         return accountService.list();
     }
