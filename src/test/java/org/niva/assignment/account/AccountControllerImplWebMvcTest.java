@@ -38,4 +38,21 @@ class AccountControllerImplWebMvcTest {
                 .andExpect(status().isOk())
                 .andExpect(content().string(objectMapper.writeValueAsString(expected)));
     }
+
+    @Test
+    void getById_accountDoesNotExist() throws Exception {
+        mockMvc.perform(get("/api/v1/account/1"))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void getById_accountExists() throws Exception {
+        Account account = new Account("17", BigDecimal.TEN, Instant.ofEpochSecond(1_000_000_000));
+        when(accountService.getById("17"))
+                .thenReturn(Optional.of(account));
+
+        mockMvc.perform(get("/api/v1/account/17"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(objectMapper.writeValueAsString(account)));
+    }
 }

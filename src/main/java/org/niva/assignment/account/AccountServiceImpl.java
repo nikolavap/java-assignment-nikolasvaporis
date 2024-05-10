@@ -3,6 +3,7 @@ package org.niva.assignment.account;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class AccountServiceImpl implements AccountService {
@@ -16,5 +17,10 @@ public class AccountServiceImpl implements AccountService {
     @Override
     public List<Account> list() {
         return accountRepository.findAll();
+    }
+
+    @Override
+    public Optional<Account> getById(String id) {
+        return accountRepository.findById(id);
     }
 }

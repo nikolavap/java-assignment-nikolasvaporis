@@ -1,10 +1,12 @@
 package org.niva.assignment.account;
 
 import org.junit.jupiter.api.Test;
+import org.springframework.http.HttpStatusCode;
 
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.mock;
@@ -28,5 +30,29 @@ class AccountControllerImplTest {
         var response = accountController.list();
 
         assertEquals(accounts, response);
+    }
+
+    @Test
+    void getById_accountDoesNotExist() {
+        String id = "id";
+        when(accountService.getById(id))
+                .thenReturn(Optional.empty());
+
+        var response = accountController.getById(id);
+
+        assertEquals(HttpStatusCode.valueOf(404), response.getStatusCode());
+    }
+
+    @Test
+    void getById_accountExists() {
+        String id = "id";
+        Account account = new Account(id, new BigDecimal("76.43"), Instant.now());
+        when(accountService.getById(id))
+                .thenReturn(Optional.of(account));
+
+        var response = accountController.getById(id);
+
+        assertEquals(HttpStatusCode.valueOf(200), response.getStatusCode());
+        assertEquals(account, response.getBody());
     }
 }
