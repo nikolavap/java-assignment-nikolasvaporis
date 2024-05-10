@@ -20,6 +20,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @WebMvcTest(controllers = AccountControllerImpl.class)
 class AccountControllerImplWebMvcTest {
 
+    private static final String BASE_URI = "/api/v1/account";
+
     @Autowired
     private MockMvc mockMvc;
 
@@ -29,29 +31,30 @@ class AccountControllerImplWebMvcTest {
     @Autowired
     private ObjectMapper objectMapper;
 
+    private final Account account = new Account("17", BigDecimal.TEN, Instant.ofEpochSecond(1_000_000_000));
+
     @Test
     void list() throws Exception {
-        List<Account> expected = List.of(new Account("17", BigDecimal.TEN, Instant.ofEpochSecond(1_000_000_000)));
+        List<Account> expected = List.of(account);
         when(accountService.list())
                 .thenReturn(expected);
-        mockMvc.perform(get("/api/v1/account"))
+        mockMvc.perform(get(BASE_URI))
                 .andExpect(status().isOk())
                 .andExpect(content().string(objectMapper.writeValueAsString(expected)));
     }
 
     @Test
     void getById_accountDoesNotExist() throws Exception {
-        mockMvc.perform(get("/api/v1/account/1"))
+        mockMvc.perform(get(BASE_URI + "/1"))
                 .andExpect(status().isNotFound());
     }
 
     @Test
     void getById_accountExists() throws Exception {
-        Account account = new Account("17", BigDecimal.TEN, Instant.ofEpochSecond(1_000_000_000));
-        when(accountService.getById("17"))
+        when(accountService.getById(account.getId()))
                 .thenReturn(Optional.of(account));
 
-        mockMvc.perform(get("/api/v1/account/17"))
+        mockMvc.perform(get(BASE_URI + "/" + account.getId()))
                 .andExpect(status().isOk())
                 .andExpect(content().string(objectMapper.writeValueAsString(account)));
     }
