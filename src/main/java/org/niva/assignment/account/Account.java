@@ -26,7 +26,7 @@ public class Account {
     private Instant createdAt;
 
     public Account(String id) {
-        this(id, BigDecimal.ZERO, Instant.now());
+        this(id, BigDecimal.ZERO, Instant.ofEpochSecond(Instant.now().getEpochSecond()));
     }
 
     @Override
