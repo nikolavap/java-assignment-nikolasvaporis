@@ -7,5 +7,7 @@ public interface AccountService {
 
     List<Account> list();
 
+    Optional<Account> create(Account account);
+
     Optional<Account> getById(String id);
 }
